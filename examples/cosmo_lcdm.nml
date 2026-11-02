@@ -1,0 +1,38 @@
+! Example only: replace the MUSIC IC directory with your own Grafic ICs.
+! Omega_m, Omega_DE, H0 are read from the Grafic IC header (not from this block).
+&RUN_PARAMS
+ cosmo=.true.
+ pic=.true.
+ poisson=.true.
+ hydro=.false.
+ nrestart=0
+ nremap=0
+ nsubcycle=1,1,2
+ ncontrol=1
+/
+
+&OUTPUT_PARAMS
+ noutput=3
+ aout=0.5,0.75,1.0
+/
+
+&INIT_PARAMS
+ filetype='grafic'
+ initfile(1)='REPLACE_WITH_MUSIC_IC_DIRECTORY/level_007'
+/
+
+&AMR_PARAMS
+ levelmin=7
+ levelmax=14
+ ngridmax=9000000
+ npartmax=3000000
+ nexpand=1
+/
+
+&REFINE_PARAMS
+ m_refine=9*8.
+/
+
+&COSMO_PARAMS
+ cosmology_type = "LCDM"
+/

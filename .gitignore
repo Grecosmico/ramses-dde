@@ -1,0 +1,25 @@
+# Build products
+*.o
+*.i
+*.mod
+*.a
+*.so
+ramses1d
+ramses2d
+ramses3d
+*.b
+# Local run outputs
+output_*/
+restart_*/
+*.log
+tabla_*.txt
+core
+core.*
+# Editor/OS files
+*~
+*.swp
+*.swo
+*.save
+__pycache__/
+.DS_Store
+.mmat

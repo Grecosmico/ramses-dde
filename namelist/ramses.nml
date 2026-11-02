@@ -1,0 +1,39 @@
+&RUN_PARAMS
+cosmo=.true.
+pic=.true.   	#Activate Particle-In-Cell solver
+poisson=.true.	#Activate Poisson solver.
+hydro=.false.	#Activate hydrodynamics or MHD solver.
+nrestart=0    #aquí elijo en q punto reanudar la sim; si es cero, es desde el principio
+nremap=0 	#Frequency of calls, for the load balancing routine, for MPI runs only, the default value, zero, meaning “never”. estaba en 1
+nsubcycle=1,1,2 #
+ncontrol=1      #freciencia de salida en pantalal
+verbose=.false.
+/
+
+&OUTPUT_PARAMS
+foutput=10  #frecuencia de creación de archivos output_0000x en unidades de "coarse time steps"
+noutput=10
+aout=0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0 #aout=1.0 means “present epoch” or “zero redshift”.
+/
+
+&INIT_PARAMS
+filetype='grafic'
+initfile(1)='init_cond/non_gaussian/ngi_level_007'
+/
+
+&AMR_PARAMS
+levelmin=7
+levelmax=14
+nexpand=1		#Número de expansiones de la malla (alisado de la malla).
+ngridtot=2000000
+nparttot=3000000
+/
+
+&REFINE_PARAMS
+m_refine=9*8.
+#ivar_refine=0
+#mass_cut_refine=9.53674e-07
+#interpol_var=1
+#interpol_type=0
+/
+
