@@ -70,7 +70,7 @@ function O_vac_C(a, amin, C0, C1, C2, C3, O_vac_0) result(res)
         
         u = log((1.0d0 + z)/(1.0d0 + zmax))
         gaussian = exp(-u**2/Delta2)
-        res = 1.0d0 + (B1*u + B0) * gaussian
+        res = O_vac_0 * (1.0d0 + (B1*u + B0) * gaussian)
         
     else  ! z < zmax case
         call As(C0, C1, C2, C3, A0, A1, A2)
